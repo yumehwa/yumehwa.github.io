@@ -419,57 +419,78 @@
                             <a
                                 href="#ko-inquiry-form"
                                 class="korean-btn primary ko-inquiry-toggle"
-                                >Send an Email</a
+                                >Make an Inquiry</a
                             >
                         </div>
                         <form
                             id="ko-inquiry-form"
                             class="ko-inquiry-form"
-                            action="mailto:yumehwa.studio@gmail.com"
-                            method="post"
-                            enctype="text/plain"
+                            data-locale="en"
+                            novalidate
                         >
                             <div class="ko-form-row">
-                                <label for="ko-name">Name / Brand Name *</label>
+                                <label for="ko-name">Name *</label>
                                 <input
                                     id="ko-name"
-                                    name="Name / Brand Name"
+                                    name="name"
                                     type="text"
+                                    autocomplete="name"
                                     required
+                                />
+                            </div>
+                            <div class="ko-form-row">
+                                <label for="ko-brand-name">Brand Name</label>
+                                <input
+                                    id="ko-brand-name"
+                                    name="brandName"
+                                    type="text"
+                                    autocomplete="organization"
                                 />
                             </div>
                             <div class="ko-form-row">
                                 <label for="ko-email">Email *</label>
                                 <input
                                     id="ko-email"
-                                    name="Email"
+                                    name="email"
                                     type="email"
+                                    autocomplete="email"
                                     required
                                 />
+                            </div>
+                            <div class="ko-form-row">
+                                <label for="ko-phone">Phone</label>
+                                <input
+                                    id="ko-phone"
+                                    name="phone"
+                                    type="tel"
+                                    autocomplete="tel"
+                                    placeholder="e.g. +82 10-0000-0000"
+                                />
+                            </div>
+                            <div class="ko-form-row">
+                                <label for="ko-service">Inquiry Type *</label>
+                                <select id="ko-service" name="inquiryType" required>
+                                    <option value="">Please select</option>
+                                    <option>Branding Full Package</option>
+                                    <option>Logo / Brand Identity</option>
+                                    <option>Packaging / Print</option>
+                                    <option>Goods Production</option>
+                                    <option>Website / Social Content</option>
+                                    <option>Other / Not Sure Yet</option>
+                                </select>
                             </div>
                             <div class="ko-form-row">
                                 <label for="ko-business">Business Type</label>
                                 <input
                                     id="ko-business"
-                                    name="Business Type"
+                                    name="industry"
                                     type="text"
                                     placeholder="e.g. Cafe, pet brand, product packaging"
                                 />
                             </div>
                             <div class="ko-form-row">
-                                <label for="ko-service">Service of Interest</label>
-                                <select id="ko-service" name="Service of Interest">
-                                    <option>Branding Full Package</option>
-                                    <option>Logo / Brand Identity</option>
-                                    <option>Packaging / Print</option>
-                                    <option>Goods Production</option>
-                                    <option>Website / SNS Template</option>
-                                    <option>Not Sure Yet</option>
-                                </select>
-                            </div>
-                            <div class="ko-form-row">
                                 <label for="ko-budget">Budget Range</label>
-                                <select id="ko-budget" name="Budget Range">
+                                <select id="ko-budget" name="budget">
                                     <option>Decide After Consultation</option>
                                     <option>Under KRW 500,000</option>
                                     <option>Under KRW 1,000,000</option>
@@ -482,26 +503,70 @@
                                 <label for="ko-schedule">Preferred Schedule</label>
                                 <input
                                     id="ko-schedule"
-                                    name="Preferred Schedule"
+                                    name="desiredSchedule"
                                     type="text"
                                     placeholder="e.g. Before a June launch"
+                                />
+                            </div>
+                            <div class="ko-form-row ko-form-row-full">
+                                <label for="ko-reference">Reference Link</label>
+                                <input
+                                    id="ko-reference"
+                                    name="referenceUrl"
+                                    type="url"
+                                    inputmode="url"
+                                    placeholder="Add a website, social account, or reference link if available."
                                 />
                             </div>
                             <div class="ko-form-row ko-form-row-full">
                                 <label for="ko-message">Project Details *</label>
                                 <textarea
                                     id="ko-message"
-                                    name="Project Details"
+                                    name="message"
                                     required
                                     placeholder="Tell us about your brand, the deliverables you need, and the visual mood you have in mind."
                                 ></textarea>
                             </div>
+                            <input type="hidden" name="locale" value="en" />
+                            <div class="ko-form-honeypot" aria-hidden="true">
+                                <label for="ko-website">Website</label>
+                                <input
+                                    id="ko-website"
+                                    name="website"
+                                    type="text"
+                                    tabindex="-1"
+                                    autocomplete="off"
+                                />
+                            </div>
                             <button type="submit" class="korean-btn ko-form-submit">
-                                Send Inquiry
+                                Submit Inquiry
                             </button>
                         </form>
                     </div>
                 </div>
+
+                <dialog
+                    id="inquiry-status-dialog"
+                    class="inquiry-status-dialog"
+                    aria-labelledby="inquiry-status-title"
+                >
+                    <div class="inquiry-status-card">
+                        <span class="inquiry-status-icon" aria-hidden="true">
+                            <i class="ri-check-line"></i>
+                        </span>
+                        <h3 id="inquiry-status-title">
+                            Your inquiry has been submitted successfully.
+                        </h3>
+                        <p>We will reply to the email address or phone number provided.</p>
+                        <button
+                            type="button"
+                            class="korean-btn inquiry-status-close"
+                            data-inquiry-dialog-close
+                        >
+                            OK
+                        </button>
+                    </div>
+                </dialog>
 
         <footer class="korean-footer">
             <div class="container">
@@ -523,9 +588,9 @@
                     </ul>
                 </div>
                 <div class="social">
-                    <a href="https://instagram.com/von_prunov" target="_blank"
+                    <a href="https://www.instagram.com/harudam_studio/" target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="Instagram"
+                        aria-label="Instagram @harudam_studio"
                         ><i class="ri-instagram-line"></i
                     ></a>
                     <a
@@ -557,6 +622,7 @@
         </button>
 
         <script src="site-guard.js"></script>
+        <script src="inquiry-config.js"></script>
         <script src="script-ko.js"></script>
     </body>
 </html>

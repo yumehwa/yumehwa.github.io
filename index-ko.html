@@ -413,57 +413,78 @@
                             <a
                                 href="#ko-inquiry-form"
                                 class="korean-btn primary ko-inquiry-toggle"
-                                >이메일 보내기</a
+                                >문의하기</a
                             >
                         </div>
                         <form
                             id="ko-inquiry-form"
                             class="ko-inquiry-form"
-                            action="mailto:yumehwa.studio@gmail.com"
-                            method="post"
-                            enctype="text/plain"
+                            data-locale="ko"
+                            novalidate
                         >
                             <div class="ko-form-row">
-                                <label for="ko-name">이름 / 브랜드명 *</label>
+                                <label for="ko-name">이름 *</label>
                                 <input
                                     id="ko-name"
-                                    name="이름 / 브랜드명"
+                                    name="name"
                                     type="text"
+                                    autocomplete="name"
                                     required
+                                />
+                            </div>
+                            <div class="ko-form-row">
+                                <label for="ko-brand-name">브랜드명</label>
+                                <input
+                                    id="ko-brand-name"
+                                    name="brandName"
+                                    type="text"
+                                    autocomplete="organization"
                                 />
                             </div>
                             <div class="ko-form-row">
                                 <label for="ko-email">이메일 *</label>
                                 <input
                                     id="ko-email"
-                                    name="이메일"
+                                    name="email"
                                     type="email"
+                                    autocomplete="email"
                                     required
                                 />
+                            </div>
+                            <div class="ko-form-row">
+                                <label for="ko-phone">연락처</label>
+                                <input
+                                    id="ko-phone"
+                                    name="phone"
+                                    type="tel"
+                                    autocomplete="tel"
+                                    placeholder="예: 010-0000-0000"
+                                />
+                            </div>
+                            <div class="ko-form-row">
+                                <label for="ko-service">문의 분야 *</label>
+                                <select id="ko-service" name="inquiryType" required>
+                                    <option value="">선택해 주세요</option>
+                                    <option>브랜딩 풀 패키지</option>
+                                    <option>로고 / 브랜드 아이덴티티</option>
+                                    <option>패키지 / 인쇄물</option>
+                                    <option>굿즈 제작</option>
+                                    <option>웹사이트 / SNS 콘텐츠</option>
+                                    <option>기타 / 아직 모르겠어요</option>
+                                </select>
                             </div>
                             <div class="ko-form-row">
                                 <label for="ko-business">업종</label>
                                 <input
                                     id="ko-business"
-                                    name="업종"
+                                    name="industry"
                                     type="text"
                                     placeholder="예: 카페, 반려동물, 제품 패키지"
                                 />
                             </div>
                             <div class="ko-form-row">
-                                <label for="ko-service">관심 서비스</label>
-                                <select id="ko-service" name="관심 서비스">
-                                    <option>브랜딩 풀 패키지</option>
-                                    <option>로고 / 브랜드 아이덴티티</option>
-                                    <option>패키지 / 인쇄물</option>
-                                    <option>굿즈 제작</option>
-                                    <option>웹사이트 / SNS 템플릿</option>
-                                    <option>아직 모르겠어요</option>
-                                </select>
-                            </div>
-                            <div class="ko-form-row">
                                 <label for="ko-budget">예산 범위</label>
-                                <select id="ko-budget" name="예산 범위">
+                                <select id="ko-budget" name="budget">
                                     <option>상담 후 결정</option>
                                     <option>50만원 이하</option>
                                     <option>100만원 이하</option>
@@ -476,26 +497,68 @@
                                 <label for="ko-schedule">희망 일정</label>
                                 <input
                                     id="ko-schedule"
-                                    name="희망 일정"
+                                    name="desiredSchedule"
                                     type="text"
                                     placeholder="예: 6월 오픈 전까지"
+                                />
+                            </div>
+                            <div class="ko-form-row ko-form-row-full">
+                                <label for="ko-reference">참고 링크</label>
+                                <input
+                                    id="ko-reference"
+                                    name="referenceUrl"
+                                    type="url"
+                                    inputmode="url"
+                                    placeholder="참고 사이트, SNS, 자료 링크가 있다면 입력해 주세요."
                                 />
                             </div>
                             <div class="ko-form-row ko-form-row-full">
                                 <label for="ko-message">문의 내용 *</label>
                                 <textarea
                                     id="ko-message"
-                                    name="문의 내용"
+                                    name="message"
                                     required
                                     placeholder="브랜드 상황, 필요한 제작물, 참고하고 싶은 분위기를 알려주세요."
                                 ></textarea>
                             </div>
+                            <input type="hidden" name="locale" value="ko" />
+                            <div class="ko-form-honeypot" aria-hidden="true">
+                                <label for="ko-website">웹사이트</label>
+                                <input
+                                    id="ko-website"
+                                    name="website"
+                                    type="text"
+                                    tabindex="-1"
+                                    autocomplete="off"
+                                />
+                            </div>
                             <button type="submit" class="korean-btn ko-form-submit">
-                                문의 내용 보내기
+                                문의 접수하기
                             </button>
                         </form>
                     </div>
                 </div>
+
+                <dialog
+                    id="inquiry-status-dialog"
+                    class="inquiry-status-dialog"
+                    aria-labelledby="inquiry-status-title"
+                >
+                    <div class="inquiry-status-card">
+                        <span class="inquiry-status-icon" aria-hidden="true">
+                            <i class="ri-check-line"></i>
+                        </span>
+                        <h3 id="inquiry-status-title">정상적으로 접수되었습니다.</h3>
+                        <p>확인 후 입력하신 이메일 또는 연락처로 답변드리겠습니다.</p>
+                        <button
+                            type="button"
+                            class="korean-btn inquiry-status-close"
+                            data-inquiry-dialog-close
+                        >
+                            확인
+                        </button>
+                    </div>
+                </dialog>
 
         <footer class="korean-footer">
             <div class="container">
@@ -517,9 +580,9 @@
                     </ul>
                 </div>
                 <div class="social">
-                    <a href="https://instagram.com/von_prunov" target="_blank"
+                    <a href="https://www.instagram.com/harudam_studio/" target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="Instagram"
+                        aria-label="Instagram @harudam_studio"
                         ><i class="ri-instagram-line"></i
                     ></a>
                     <a
@@ -551,6 +614,7 @@
         </button>
 
         <script src="site-guard.js"></script>
+        <script src="inquiry-config.js"></script>
         <script src="script-ko.js"></script>
     </body>
 </html>

@@ -182,6 +182,114 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    const inquiryDialog = document.getElementById("inquiry-status-dialog");
+    const inquiryDialogTitle = document.getElementById("inquiry-status-title");
+    const inquiryDialogMessage = inquiryDialog?.querySelector("p");
+    const inquiryDialogIcon = inquiryDialog?.querySelector(".inquiry-status-icon i");
+    const inquiryDialogClose = inquiryDialog?.querySelector(
+        "[data-inquiry-dialog-close]"
+    );
+    const inquirySubmit = inquiryForm?.querySelector("[type='submit']");
+
+    function showInquiryStatus(type, title, message) {
+        if (!inquiryDialog || !inquiryDialogTitle || !inquiryDialogMessage) return;
+
+        inquiryDialog.dataset.status = type;
+        inquiryDialogTitle.textContent = title;
+        inquiryDialogMessage.textContent = message;
+
+        if (inquiryDialogIcon) {
+            inquiryDialogIcon.className =
+                type === "success" ? "ri-check-line" : "ri-error-warning-line";
+        }
+
+        if (typeof inquiryDialog.showModal === "function") {
+            if (!inquiryDialog.open) inquiryDialog.showModal();
+        } else {
+            inquiryDialog.setAttribute("open", "");
+        }
+    }
+
+    function closeInquiryStatus() {
+        if (!inquiryDialog) return;
+
+        if (typeof inquiryDialog.close === "function") {
+            inquiryDialog.close();
+        } else {
+            inquiryDialog.removeAttribute("open");
+        }
+    }
+
+    inquiryDialogClose?.addEventListener("click", closeInquiryStatus);
+    inquiryDialog?.addEventListener("click", (event) => {
+        if (event.target === inquiryDialog) closeInquiryStatus();
+    });
+
+    if (inquiryForm && inquirySubmit) {
+        inquiryForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (!inquiryForm.checkValidity()) {
+                inquiryForm.reportValidity();
+                return;
+            }
+
+            const locale = inquiryForm.dataset.locale === "en" ? "en" : "ko";
+            const endpoint = String(window.YUMEHWA_INQUIRY_ENDPOINT || "").trim();
+            const originalButtonText = inquirySubmit.textContent;
+
+            if (!endpoint) {
+                showInquiryStatus(
+                    "error",
+                    locale === "en"
+                        ? "The inquiry form is not connected yet."
+                        : "문의 접수 연결이 아직 완료되지 않았습니다.",
+                    locale === "en"
+                        ? "Please try again after the Google Sheets connection is complete."
+                        : "구글 시트 연결을 마친 뒤 다시 이용해 주세요."
+                );
+                return;
+            }
+
+            inquirySubmit.disabled = true;
+            inquirySubmit.classList.add("is-submitting");
+            inquirySubmit.textContent = locale === "en" ? "Submitting..." : "접수 중...";
+
+            try {
+                await fetch(endpoint, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: new FormData(inquiryForm),
+                });
+
+                inquiryForm.reset();
+                showInquiryStatus(
+                    "success",
+                    locale === "en"
+                        ? "Your inquiry has been submitted successfully."
+                        : "정상적으로 접수되었습니다.",
+                    locale === "en"
+                        ? "We will reply to the email address or phone number provided."
+                        : "확인 후 입력하신 이메일 또는 연락처로 답변드리겠습니다."
+                );
+            } catch (error) {
+                showInquiryStatus(
+                    "error",
+                    locale === "en"
+                        ? "We could not submit your inquiry."
+                        : "문의가 접수되지 않았습니다.",
+                    locale === "en"
+                        ? "Please check your connection and try again."
+                        : "인터넷 연결을 확인한 뒤 다시 시도해 주세요."
+                );
+            } finally {
+                inquirySubmit.disabled = false;
+                inquirySubmit.classList.remove("is-submitting");
+                inquirySubmit.textContent = originalButtonText;
+            }
+        });
+    }
+
     document.querySelectorAll(".ko-hero-column").forEach((column) => {
         column.addEventListener("mouseenter", () => {
             column.classList.add("is-hovered");
