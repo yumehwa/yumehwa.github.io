@@ -669,6 +669,15 @@ img {
     object-fit: contain;
 }
 
+.dialog-image-stack.is-scroll-gallery.is-continuous {
+    width: min(90%, 36rem);
+    gap: 0;
+}
+
+.dialog-media.is-scroll-gallery .dialog-image-stack.is-continuous > img {
+    box-shadow: none;
+}
+
 .dialog-copy {
     display: flex;
     min-height: 0;
@@ -741,6 +750,39 @@ img {
     line-height: 1.35;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+@media (min-width: 721px) {
+    .project-dialog.has-scroll-gallery .dialog-copy {
+        overflow-y: auto;
+        padding: 2rem 1.5rem 1.25rem;
+    }
+
+    .project-dialog.has-scroll-gallery .dialog-thumbnails {
+        flex: 1;
+        min-height: 14rem;
+        max-height: 22rem;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: 0.5rem;
+        margin: 1.5rem 0 1.25rem;
+    }
+
+    .dialog-thumbnail.has-label {
+        height: auto;
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .dialog-thumbnail.has-label span {
+        padding: 0.35rem 0.4rem;
+    }
+
+    .project-dialog.has-scroll-gallery .dialog-copy h2 {
+        font-size: clamp(1.65rem, 2.4vw, 2.2rem);
+    }
+
+    .project-dialog.has-scroll-gallery .dialog-controls {
+        margin-top: 1rem;
+    }
 }
 
 .dialog-thumbnail:hover,
@@ -1182,17 +1224,30 @@ img {
         margin: 0 0 1.5rem;
     }
 
+    .project-dialog.has-scroll-gallery .dialog-copy {
+        max-height: 48svh;
+        overflow-y: auto;
+        padding: 1rem 0.875rem 0.75rem;
+    }
+
+    .project-dialog.has-scroll-gallery .dialog-copy > p:first-child {
+        display: none;
+    }
+
     .project-dialog.has-scroll-gallery .dialog-thumbnails {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 0.4rem;
-        margin-bottom: 1rem;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-rows: clamp(2.75rem, 7svh, 4.5rem);
+        gap: 0.25rem;
+        margin-bottom: 0.875rem;
     }
 
     .dialog-thumbnail.has-label {
         height: auto;
         min-height: 0;
-        aspect-ratio: 1 / 0.86;
-        grid-template-rows: 1fr;
+        aspect-ratio: auto;
+        grid-template-rows: minmax(0, 1fr);
     }
 
     .dialog-thumbnail.has-label span {
@@ -1216,6 +1271,10 @@ img {
 
     .project-dialog.has-scroll-gallery .dialog-controls {
         margin-top: 0.75rem;
+    }
+
+    .project-dialog.has-scroll-gallery .dialog-controls button {
+        min-height: 2.75rem;
     }
 
     .dialog-controls {

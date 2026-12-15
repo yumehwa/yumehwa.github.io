@@ -99,6 +99,76 @@ document.addEventListener("DOMContentLoaded", () => {
                 ],
             },
             {
+                id: "unold-hand-mixer",
+                title: "Hand Mixer Product Detail Page",
+                description: "A side-by-side whipping test compares the results from two mixers. Baking photos and diagrams show when to use the beaters and dough hooks.",
+                pageSize: [860, 1100],
+                images: [
+                    "images/works/detail-pages/unold-hand-mixer/001.png",
+                    "images/works/detail-pages/unold-hand-mixer/002.png",
+                    "images/works/detail-pages/unold-hand-mixer/003.png",
+                    "images/works/detail-pages/unold-hand-mixer/004.png",
+                    "images/works/detail-pages/unold-hand-mixer/007.png",
+                    "images/works/detail-pages/unold-hand-mixer/008.png",
+                    "images/works/detail-pages/unold-hand-mixer/009.png",
+                    "images/works/detail-pages/unold-hand-mixer/010.png",
+                    "images/works/detail-pages/unold-hand-mixer/011.png",
+                    "images/works/detail-pages/unold-hand-mixer/012.png",
+                    "images/works/detail-pages/unold-hand-mixer/013.png",
+                    "images/works/detail-pages/unold-hand-mixer/014.png",
+                    "images/works/detail-pages/unold-hand-mixer/015.png",
+                    "images/works/detail-pages/unold-hand-mixer/016.png",
+                    "images/works/detail-pages/unold-hand-mixer/017.png",
+                    "images/works/detail-pages/unold-hand-mixer/018.png",
+                ],
+                alts: [
+                    "UNOLD Easy-Grip Monster hand mixer with beaters",
+                    "Common home baking challenges and the Easy-Grip mixer",
+                    "A pastry chef describes using the hand mixer",
+                    "Whipping times and finished cream from two hand mixers",
+                    "Mixer applications for home bakers and professionals",
+                    "Handheld view of the mixer and its key features",
+                    "Motor performance and five speed settings",
+                    "Continuous operation and stainless steel components",
+                    "Product safety certification and food safety inspection",
+                    "How professionals and home bakers use the mixer",
+                    "When to use the beaters and dough hooks, with handling tips",
+                    "Cakes and drinks made with the mixer",
+                    "Fitting the beaters and dough hooks to the mixer",
+                    "UNOLD brand story with trade show photos",
+                    "Dimensions of the mixer and attachments",
+                    "Specifications for the UNOLD UMX-787920 hand mixer",
+                ],
+            },
+            {
+                id: "unold-drip-coffee-maker",
+                title: "Drip Coffee Maker Product Detail Page",
+                description: "Kitchen and office scenes show the coffee maker in use. A visual comparison translates the capacity of the carafe into cups of coffee.",
+                pageSize: [860, 1100],
+                images: [
+                    "images/works/detail-pages/unold-drip-coffee-maker/001.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/002.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/003.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/004.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/005.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/006.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/007.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/008.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/009.png",
+                ],
+                alts: [
+                    "UNOLD drip coffee maker against a red backdrop",
+                    "Carafe capacity, materials and controls",
+                    "The coffee maker in a kitchen and an office",
+                    "Pouring coffee and comparing carafe capacities",
+                    "UNOLD brand history and trade show photos",
+                    "Features of the carafe, machine, filter and controls",
+                    "Coffee photography and product certification",
+                    "Front and side views with product specifications",
+                    "Glass carafe, filter holder, reusable filter and measuring spoon",
+                ],
+            },
+            {
                 title: "Launch Promotion Content",
                 description: "Content design for launch events and review promotions across online sales channels.",
                 images: [
@@ -192,7 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return cards.filter((card) => !card.hidden);
     }
 
-    function openProject(card) {
+    function openProject(card, galleryIndex = 0) {
         if (!dialog || !dialogMedia || !dialogImageStack || !dialogTitle || !dialogField) return;
         activeCard = card;
         activeImages = (card.dataset.images || card.dataset.image || "")
@@ -207,7 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .map((item) => item.trim());
         activeImageIndex = 0;
         activeGalleryProjects = detailPageGalleries[card.dataset.galleryKey] || [];
-        activeGalleryIndex = 0;
+        activeGalleryIndex = galleryIndex;
         const usesScrollGallery = activeGalleryProjects.length > 0;
 
         dialog.classList.toggle("has-scroll-gallery", usesScrollGallery);
@@ -304,9 +374,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!dialogImageStack || !dialogMedia || !activeCard || activeGalleryProjects.length === 0) return;
         const gallery = activeGalleryProjects[activeGalleryIndex];
         const fragment = document.createDocumentFragment();
+        dialogImageStack.classList.toggle("is-continuous", Boolean(gallery.pageSize));
 
         gallery.images.forEach((src, index) => {
             const image = document.createElement("img");
+            if (gallery.pageSize) [image.width, image.height] = gallery.pageSize;
             image.src = src;
             image.alt = gallery.alts?.[index] || `${gallery.title}, image ${index + 1}`;
             image.loading = index === 0 ? "eager" : "lazy";
@@ -370,6 +442,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("scroll", updatePageState, { passive: true });
     updatePageState();
+
+    function openLinkedProject() {
+        const id = location.hash.slice(1);
+        if (!id) return;
+        const card = cards.find((item) => item.dataset.galleryKey === "ecommerce-detail");
+        const index = detailPageGalleries["ecommerce-detail"].findIndex((item) => item.id === id);
+        if (card && index !== -1) openProject(card, index);
+    }
+
+    window.addEventListener("hashchange", openLinkedProject);
+    openLinkedProject();
 
     topButton?.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });

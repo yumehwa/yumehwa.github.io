@@ -99,6 +99,76 @@ document.addEventListener("DOMContentLoaded", () => {
                 ],
             },
             {
+                id: "unold-hand-mixer",
+                title: "핸드믹서 상세페이지",
+                description: "두 믹서의 휘핑 결과를 나란히 보여주고, 베이킹 사진과 도해로 휘핑기와 반죽기의 쓰임을 설명했습니다.",
+                pageSize: [860, 1100],
+                images: [
+                    "images/works/detail-pages/unold-hand-mixer/001.png",
+                    "images/works/detail-pages/unold-hand-mixer/002.png",
+                    "images/works/detail-pages/unold-hand-mixer/003.png",
+                    "images/works/detail-pages/unold-hand-mixer/004.png",
+                    "images/works/detail-pages/unold-hand-mixer/007.png",
+                    "images/works/detail-pages/unold-hand-mixer/008.png",
+                    "images/works/detail-pages/unold-hand-mixer/009.png",
+                    "images/works/detail-pages/unold-hand-mixer/010.png",
+                    "images/works/detail-pages/unold-hand-mixer/011.png",
+                    "images/works/detail-pages/unold-hand-mixer/012.png",
+                    "images/works/detail-pages/unold-hand-mixer/013.png",
+                    "images/works/detail-pages/unold-hand-mixer/014.png",
+                    "images/works/detail-pages/unold-hand-mixer/015.png",
+                    "images/works/detail-pages/unold-hand-mixer/016.png",
+                    "images/works/detail-pages/unold-hand-mixer/017.png",
+                    "images/works/detail-pages/unold-hand-mixer/018.png",
+                ],
+                alts: [
+                    "우놀드 이지그립 몬스터 핸드믹서와 휘핑기",
+                    "홈베이킹의 어려움과 이지그립 핸드믹서 소개",
+                    "파티셰가 이야기하는 핸드믹서 사용 경험",
+                    "두 핸드믹서의 휘핑 시간과 완성된 크림 비교",
+                    "홈베이커와 전문가를 위한 핸드믹서 활용법",
+                    "한 손으로 잡은 핸드믹서와 주요 기능",
+                    "모터 성능과 5단계 속도 조절",
+                    "연속 사용과 스테인리스 소재 안내",
+                    "핸드믹서 안전 인증과 식품 검역 안내",
+                    "전문가와 홈베이커의 핸드믹서 사용 장면",
+                    "휘핑기와 반죽기의 용도 및 사용 시 주의사항",
+                    "핸드믹서로 만드는 케이크와 음료",
+                    "휘핑기와 반죽기를 본체에 장착하는 방법",
+                    "박람회 사진으로 보는 우놀드 브랜드 소개",
+                    "핸드믹서 본체와 부속품의 크기",
+                    "우놀드 핸드믹서 UMX-787920 제품 사양",
+                ],
+            },
+            {
+                id: "unold-drip-coffee-maker",
+                title: "드립커피메이커 상세페이지",
+                description: "주방과 사무실에서 커피메이커를 쓰는 모습을 담고, 한 번에 내릴 수 있는 커피 양을 잔 수로 보여줬습니다.",
+                pageSize: [860, 1100],
+                images: [
+                    "images/works/detail-pages/unold-drip-coffee-maker/001.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/002.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/003.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/004.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/005.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/006.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/007.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/008.png",
+                    "images/works/detail-pages/unold-drip-coffee-maker/009.png",
+                ],
+                alts: [
+                    "붉은 배경의 우놀드 드립 커피메이커",
+                    "커피메이커의 용량과 소재, 조작 기능",
+                    "주방과 사무실에 놓인 드립 커피메이커",
+                    "커피를 따르는 모습과 유리 포트 용량 비교",
+                    "박람회 사진과 우놀드 브랜드 이야기",
+                    "유리 포트와 본체, 필터, 버튼의 기능",
+                    "커피 연출 사진과 제품 인증 안내",
+                    "드립 커피메이커 정면과 측면, 제품 사양",
+                    "유리 포트, 필터 플레이트, 영구 필터와 계량 스푼",
+                ],
+            },
+            {
                 title: "런칭 프로모션 콘텐츠",
                 description: "온라인 판매 채널의 런칭 이벤트와 리뷰 프로모션을 위한 콘텐츠 디자인입니다.",
                 images: [
@@ -192,7 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return cards.filter((card) => !card.hidden);
     }
 
-    function openProject(card) {
+    function openProject(card, galleryIndex = 0) {
         if (!dialog || !dialogMedia || !dialogImageStack || !dialogTitle || !dialogField) return;
         activeCard = card;
         activeImages = (card.dataset.images || card.dataset.image || "")
@@ -207,7 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .map((item) => item.trim());
         activeImageIndex = 0;
         activeGalleryProjects = detailPageGalleries[card.dataset.galleryKey] || [];
-        activeGalleryIndex = 0;
+        activeGalleryIndex = galleryIndex;
         const usesScrollGallery = activeGalleryProjects.length > 0;
 
         dialog.classList.toggle("has-scroll-gallery", usesScrollGallery);
@@ -304,9 +374,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!dialogImageStack || !dialogMedia || !activeCard || activeGalleryProjects.length === 0) return;
         const gallery = activeGalleryProjects[activeGalleryIndex];
         const fragment = document.createDocumentFragment();
+        dialogImageStack.classList.toggle("is-continuous", Boolean(gallery.pageSize));
 
         gallery.images.forEach((src, index) => {
             const image = document.createElement("img");
+            if (gallery.pageSize) [image.width, image.height] = gallery.pageSize;
             image.src = src;
             image.alt = gallery.alts?.[index] || `${gallery.title} 이미지 ${index + 1}`;
             image.loading = index === 0 ? "eager" : "lazy";
@@ -370,6 +442,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("scroll", updatePageState, { passive: true });
     updatePageState();
+
+    function openLinkedProject() {
+        const id = location.hash.slice(1);
+        if (!id) return;
+        const card = cards.find((item) => item.dataset.galleryKey === "ecommerce-detail");
+        const index = detailPageGalleries["ecommerce-detail"].findIndex((item) => item.id === id);
+        if (card && index !== -1) openProject(card, index);
+    }
+
+    window.addEventListener("hashchange", openLinkedProject);
+    openLinkedProject();
 
     topButton?.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
