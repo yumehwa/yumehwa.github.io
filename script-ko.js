@@ -175,7 +175,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const worksSection = document.querySelector(".ko-works-showcase");
     const contactSection = document.querySelector(".ko-contact");
 
-    if (inquiryToggle && inquiryForm && contactCard) {
+    const inquiryEndpoint = String(window.YUMEHWA_INQUIRY_ENDPOINT || "").trim();
+    if (inquiryToggle && inquiryForm && contactCard && inquiryEndpoint) {
+        inquiryToggle.href = "#ko-inquiry-form";
+        inquiryToggle.textContent = inquiryToggle.dataset.formLabel || inquiryToggle.textContent;
         inquiryToggle.addEventListener("click", (event) => {
             event.preventDefault();
             contactCard.classList.add("form-open");
@@ -235,18 +238,17 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const locale = inquiryForm.dataset.locale === "en" ? "en" : "ko";
-            const endpoint = String(window.YUMEHWA_INQUIRY_ENDPOINT || "").trim();
             const originalButtonText = inquirySubmit.textContent;
 
-            if (!endpoint) {
+            if (!inquiryEndpoint) {
                 showInquiryStatus(
                     "error",
                     locale === "en"
-                        ? "The inquiry form is not connected yet."
-                        : "문의 접수 연결이 아직 완료되지 않았습니다.",
+                        ? "Please contact us by email."
+                        : "이메일로 문의해 주세요.",
                     locale === "en"
-                        ? "Please try again after the Google Sheets connection is complete."
-                        : "구글 시트 연결을 마친 뒤 다시 이용해 주세요."
+                        ? "Send your inquiry to yumehwa.studio@gmail.com."
+                        : "yumehwa.studio@gmail.com으로 문의 내용을 보내 주세요."
                 );
                 return;
             }
@@ -256,7 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
             inquirySubmit.textContent = locale === "en" ? "Submitting..." : "접수 중...";
 
             try {
-                await fetch(endpoint, {
+                await fetch(inquiryEndpoint, {
                     method: "POST",
                     mode: "no-cors",
                     body: new FormData(inquiryForm),
