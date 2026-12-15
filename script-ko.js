@@ -231,6 +231,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (inquiryForm && inquirySubmit) {
         inquiryForm.addEventListener("submit", async (event) => {
             event.preventDefault();
+            if (inquirySubmit.disabled) return;
+
+            for (const field of inquiryForm.querySelectorAll("[required]")) {
+                if (!field.value.trim()) field.value = "";
+            }
 
             if (!inquiryForm.checkValidity()) {
                 inquiryForm.reportValidity();
@@ -240,7 +245,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const locale = inquiryForm.dataset.locale === "en" ? "en" : "ko";
             const originalButtonText = inquirySubmit.textContent;
 
-            if (!inquiryEndpoint) {
+            const submission = new FormData(inquiryForm);
+            if (!inquiryEndpoint || submission.get("website")?.trim()) {
                 showInquiryStatus(
                     "error",
                     locale === "en"
@@ -256,13 +262,22 @@ document.addEventListener("DOMContentLoaded", () => {
             inquirySubmit.disabled = true;
             inquirySubmit.classList.add("is-submitting");
             inquirySubmit.textContent = locale === "en" ? "Submitting..." : "접수 중...";
+            const fields = inquiryForm.querySelectorAll("input:enabled, select:enabled, textarea:enabled");
+            fields.forEach((field) => { field.disabled = true; });
+            const controller = new AbortController();
+            const timeout = window.setTimeout(() => controller.abort(), 30000);
 
             try {
-                await fetch(inquiryEndpoint, {
+                const response = await fetch(inquiryEndpoint, {
                     method: "POST",
-                    mode: "no-cors",
-                    body: new FormData(inquiryForm),
+                    mode: "cors",
+                    credentials: "omit",
+                    body: submission,
+                    signal: controller.signal,
                 });
+                if (!response.ok || (await response.json())?.ok !== true) {
+                    throw new Error("Inquiry was not confirmed");
+                }
 
                 inquiryForm.reset();
                 showInquiryStatus(
@@ -278,13 +293,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 showInquiryStatus(
                     "error",
                     locale === "en"
-                        ? "We could not submit your inquiry."
-                        : "문의가 접수되지 않았습니다.",
+                        ? "We couldn't confirm receipt of your inquiry."
+                        : "문의 접수 여부를 확인하지 못했습니다.",
                     locale === "en"
-                        ? "Please check your connection and try again."
-                        : "인터넷 연결을 확인한 뒤 다시 시도해 주세요."
+                        ? "Your text is still in the form. Please contact yumehwa.studio@gmail.com to check."
+                        : "입력하신 내용은 그대로 남아 있습니다. yumehwa.studio@gmail.com으로 접수 여부를 문의해 주세요."
                 );
             } finally {
+                window.clearTimeout(timeout);
+                fields.forEach((field) => { field.disabled = false; });
                 inquirySubmit.disabled = false;
                 inquirySubmit.classList.remove("is-submitting");
                 inquirySubmit.textContent = originalButtonText;
